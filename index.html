@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI құралдары арқылы бастауыш сыныпта жобалау іс-әрекетін ұйымдастыру</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .slide {
+            background: white;
+            border-radius: 20px;
+            padding: 60px;
+            margin: 40px 0;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            min-height: 500px;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 3em;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #764ba2;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 15px;
+        }
+
+        h3 {
+            color: #667eea;
+            font-size: 1.6em;
+            margin: 25px 0 15px 0;
+        }
+
+        h4 {
+            color: #764ba2;
+            font-size: 1.3em;
+            margin: 15px 0 10px 0;
+        }
+
+        p, li {
+            font-size: 1.15em;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .title-slide {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 60px;
+        }
+
+        .title-slide h1 {
+            color: white;
+            font-size: 3.5em;
+            margin-bottom: 30px;
+        }
+
+        .title-slide p {
+            color: white;
+            font-size: 1.5em;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-size: 1.15em;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 18px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border-left: 5px solid #764ba2;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .box {
+            background: linear-gradient(135deg, #667eea10 0%, #764ba210 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s;
+        }
+
+        .box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .icon-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin: 20px 0;
+            border-left: 5px solid #764ba2;
+        }
+
+        .youtube-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-left: 5px solid #FF0000;
+        }
+
+        .youtube-card h3 {
+            color: #FF0000;
+        }
+
+        .youtube-card a {
+            color: #FF0000;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .youtube-card a:hover {
+            text-decoration: underline;
+        }
+
+        .book-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-left: 5px solid #764ba2;
+        }
+
+        .sdg-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .sdg-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+            border-top: 4px solid #667eea;
+        }
+
+        .sdg-number {
+            font-size: 3em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .mindmap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 40px 0;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+        }
+
+        .mindmap-center {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 50px;
+            border-radius: 50px;
+            font-size: 1.6em;
+            font-weight: bold;
+            margin-bottom: 40px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .mindmap-branches {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            width: 100%;
+        }
+
+        .mindmap-node {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 3px solid #667eea;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .mindmap-node:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .test-section {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .question {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 25px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-top: 3px solid #667eea;
+        }
+
+        .question h4 {
+            color: #667eea;
+            font-size: 1.4em;
+            margin-bottom: 20px;
+        }
+
+        .options {
+            margin: 20px 0;
+        }
+
+        .option {
+            padding: 15px 20px;
+            margin: 12px 0;
+            background: #f8f9fa;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .option:hover {
+            background: #667eea15;
+            border-color: #667eea;
+            transform: translateX(5px);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 15px;
+            margin-top: 3px;
+            transform: scale(1.3);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .option span {
+            cursor: pointer;
+            line-height: 1.6;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 18px 50px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.3em;
+            cursor: pointer;
+            margin: 30px auto;
+            display: block;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.4em;
+            display: none;
+        }
+
+        .result.show {
+            display: block;
+        }
+
+        .result.pass {
+            background: #d4edda;
+            color: #155724;
+            border: 3px solid #c3e6cb;
+        }
+
+        .result.fail {
+            background: #f8d7da;
+            color: #721c24;
+            border: 3px solid #f5c6cb;
+        }
+
+        ul {
+            margin-left: 30px;
+            margin-top: 15px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            padding-left: 5px;
+        }
+
+        strong {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px 20px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            h2 {
+                font-size: 1.6em;
+            }
+            
+            .two-column, .sdg-grid, .mindmap-branches {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- ТИТУЛ СЛАЙДЫ -->
+        <div class="slide title-slide">
+            <h1>🤖 AI ҚҰРАЛДАРЫ АРҚЫЛЫ<br>БАСТАУЫШ СЫНЫПТА<br>ЖОБАЛАУ ІС-ӘРЕКЕТІН ҰЙЫМДАСТЫРУ</h1>
+            <p>Заманауи білім беруде жасанды интеллектті пайдалану</p>
+            <p style="margin-top: 50px; font-size: 1.4em; font-weight: 600;">Дайындаған: Сапидоллаева Гүлнұр</p>
+        </div>
+
+        <!-- СЛАЙД 1: ЖОБАЛАУ ДЕГЕНІМІЗ НЕ? -->
+        <div class="slide">
+            <h2>📋 Жобалау әдісі (Project-Based Learning - PBL) дегеніміз не?</h2>
+            
+            <div class="highlight">
+                <h3>💡 Анықтама:</h3>
+                <p><strong>Жобалық оқыту (PBL)</strong> – бұл оқушылар нақты өмірлік мәселелерді зерттеп, оған шығармашылық шешім табу арқылы білім алатын және практикалық дағдылар қалыптастыратын заманауи білім беру әдісі.</p>
+            </div>
+
+            <div class="two-column">
+                <div class="box">
+                    <h3>🎯 Негізгі мақсаттары:</h3>
+                    <ul>
+                        <li>Сыни ойлауды дамыту</li>
+                        <li>Шығармашылықты арттыру</li>
+                        <li>Ынтымақтастық дағдыларын қалыптастыру</li>
+                        <li>Коммуникация дағдыларын жетілдіру</li>
+                        <li>Өзін-өзі басқару қабілетін дамыту</li>
+                        <li>Зерттеушілік дағдыларды үйрету</li>
+                    </ul>
+                </div>
+                
+                <div class="box">
+                    <h3>⚙️ Жобалаудың 6 кезеңі:</h3>
+                    <ul>
+                        <li><strong>1-кезең:</strong> Мәселені анықтау</li>
+                        <li><strong>2-кезең:</strong> Зерттеу жүргізу</li>
+                        <li><strong>3-кезең:</strong> Жоспарлау</li>
+                        <li><strong>4-кезең:</strong> Орындау</li>
+                        <li><strong>5-кезең:</strong> Презентация</li>
+                        <li><strong>6-кезең:</strong> Бағалау және рефлексия</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- СЛАЙД 2: AI ҚҰРАЛДАРЫНЫҢ ТҮРЛЕРІ -->
+        <div class="slide">
+            <h2>🤖 Білім беруде қолданылатын AI құралдарының түрлері</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>AI түрі</th>
+                        <th>Сипаттама</th>
+                        <th>Құралдар</th>
+                        <th>Білім берудегі қолданысы</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Мәтіндік AI</strong></td>
+                        <td>Мәтін түсіну, жасау, аудару, талдау</td>
+                        <td>ChatGPT, Claude, Gemini</td>
+                        <td>Сабақ жоспарлау, тапсырмалар құру, түсініктемелер</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Суреттік AI</strong></td>
+                        <td>Сурет жасау, өңдеу, стиль өзгерту</td>
+                        <td>DALL-E, Midjourney, Canva AI</td>
+                        <td>Визуалды материалдар, иллюстрациялар, презентациялар</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Дауыстық AI</strong></td>
+                        <td>Сөйлеуді тану, дауыс синтездеу</td>
+                        <td>ElevenLabs, Google Text-to-Speech</td>
+                        <td>Аудио материалдар, тіл үйрену, қолжетімділік</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Бейнелік AI</strong></td>
+                        <td>Бейне жасау, монтаждау</td>
+                        <td>Synthesia, RunwayML, Lumen5</td>
+                        <td>Түсіндірме бейнелер, виртуалды мұғалімдер</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Презентациялық AI</strong></td>
+                        <td>Презентация жасау құралдары</td>
+                        <td>Gamma AI, Beautiful.ai, Tome</td>
+                        <td>Жылдам презентациялар, инфографика</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="highlight">
+                <h3>⚠️ Маңызды қағидалар:</h3>
+                <ul>
+                    <li><strong>Деректер қауіпсіздігі:</strong> Балалардың жеке ақпаратын AI жүйелеріне енгізбеу</li>
+                    <li><strong>Этикалық қолдану:</strong> Академиялық адалдықты сақтау</li>
+                    <li><strong>Мұғалім бақылауы:</strong> AI құралдарын тек мұғалім басшылығында қолдану</li>
+                    <li><strong>Сыни ойлау:</strong> AI жауаптарын тексеру дағдысын қалыптастыру</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- СЛАЙД 3: ОҚУШЫЛАРМЕН ЖОБАЛАУ ІС-ӘРЕКЕТІН ҰЙЫМДАСТЫРУ -->
+        <div class="slide">
+            <h2>👥 AI құралдары арқылы оқушылармен жобалау іс-әрекетін ұйымдастыру</h2>
+
+            <div class="mindmap">
+                <div class="mindmap-center">AI-PBL ҰЙЫМДАСТЫРУ ҮЛГІСІ</div>
+                <div class="mindmap-branches">
+                    <div class="mindmap-node">
+                        <h3>1️⃣ ДАЙЫНДЫҚ</h3>
+                        <p>Тақырып таңдау, AI құралдарын таныстыру</p>
+                    </div>
+                    <div class="mindmap-node">
+                        <h3>2️⃣ ЗЕРТТЕУ</h3>
+                        <p>AI көмегімен ақпарат жинау</p>
+                    </div>
+                    <div class="mindmap-node">
+                        <h3>3️⃣ ЖОСПАРЛАУ</h3>
+                        <p>Mind map, тапсырмаларды бөлу</p>
+                    </div>
+                    <div class="mindmap-node">
+                        <h3>4️⃣ ЖАСАУ</h3>
+                        <p>AI құралдарымен өнім жасау</p>
+                    </div>
+                    <div class="mindmap-node">
+                        <h3>5️⃣ ПРЕЗЕНТАЦИЯ</h3>
+                        <p>Қорғау, көрсету</p>
+                    </div>
+                    <div class="mindmap-node">
+                        <h3>6️⃣ БАҒАЛАУ</h3>
+                        <p>Рефлексия, кері байланыс</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>🔧 Қадамдық практикалық нұсқаулық:</h3>
+
+            <div class="icon-box">
+                <h4>1-ҚАДАМ: Тақырыпты таңдау және мақсат қою</h4>
+                <p><strong>AI көмегі:</strong> ChatGPT немесе Claude арқылы балалардың жасына сай жоба идеяларын жасау</p>
+                <p><strong>Мысал промпт:</strong> "5-6 жастағы балаларға жануарлар әлемі туралы 2 апталық жоба жоспарын жаса"</p>
+            </div>
+
+            <div class="icon-box">
+                <h4>2-ҚАДАМ: Зерттеу және ақпарат жинау</h4>
+                <p><strong>AI құралдары:</strong></p>
+                <ul>
+                    <li>ChatGPT/Claude: Сұрақтарға жауап, түсініктемелер</li>
+                    <li>Google Gemini: Суреттерді талдау, ақпарат іздеу</li>
+                    <li>Perplexity AI: Зерттеу сұрақтарына жауап</li>
+                </ul>
+            </div>
+
+            <div class="icon-box">
+                <h4>3-ҚАДАМ: Жоспарлау және ұйымдастыру</h4>
+                <p><strong>AI құралдары:</strong></p>
+                <ul>
+                    <li>Miro AI / MindMeister: Ойлар картасын жасау</li>
+                    <li>Trello / Notion AI: Тапсырмаларды бөлу</li>
+                </ul>
+            </div>
+
+            <div class="icon-box">
+                <h4>4-ҚАДАМ: Өнім жасау</h4>
+                <p><strong>Өнім түріне қарай:</strong></p>
+                <ul>
+                    <li>Презентация: Gamma AI, Canva AI, Beautiful.ai</li>
+                    <li>Сурет/Плакат: DALL-E, Canva AI</li>
+                    <li>Бейне: Synthesia, Lumen5</li>
+                    <li>Хикая: ChatGPT + DALL-E + Canva</li>
+                </ul>
+            </div>
+
+            <div class="icon-box">
+                <h4>5-ҚАДАМ: Презентация және бөлісу</h4>
+                <p><strong>AI көмегі:</strong> ChatGPT арқылы сөйлеу мәтінін дайындау</p>
+                <p><strong>Платформалар:</strong> Padlet, Wakelet, Google Sites</p>
+            </div>
+
+            <div class="icon-box">
+                <h4>6-ҚАДАМ: Бағалау және рефлексия</h4>
+                <p><strong>AI көмегі:</strong> Бағалау критерийлерін (рубрика) жасау, кері байланыс жинау</p>
+            </div>
+        </div>
+
+        <!-- СЛАЙД 4: ЖОБА МЫСАЛДАРЫ -->
+        <div class="slide">
+            <h2>🎨 Бастауыш сыныпта AI қолданылатын жоба мысалдары</h2>
+
+            <div class="two-column">
+                <div class="icon-box">
+                    <h3>🦁 1-сынып: "Менің сүйікті жануарым"</h3>
+                    <p><strong>Мерзім:</strong> 1-2 апта</p>
+                    <p><strong>AI құралдары:</strong></p>
+                    <ul>
+                        <li>ChatGPT - жануар туралы ақпарат</li>
+                        <li>DALL-E - жануар суреті</li>
+                        <li>Canva - цифрлық плакат</li>
+                    </ul>
+                    <p><strong>Нәтиже:</strong> Презентация, сурет, хикая</p>
+                </div>
+
+                <div class="icon-box">
+                    <h3>🌍 2-сынып: "Әлем елдері саяхаты"</h3>
+                    <p><strong>Мерзім:</strong> 2-3 апта</p>
+                    <p><strong>AI құралдары:</strong></p>
+                    <ul>
+                        <li>Google Gemini - ел туралы мәлімет</li>
+                        <li>Midjourney - елдің көріністері</li>
+                        <li>ElevenLabs - гид дауысы</li>
+                    </ul>
+                    <p><strong>Нәтиже:</strong> Виртуалды экскурсия</p>
+                </div>
+
+                <div class="icon-box">
+                    <h3>🔬 3-сынып: "Ғарыш зерттеушілері"</h3>
+                    <p><strong>Мерзім:</strong> 3 апта</p>
+                    <p><strong>AI құралдары:</strong></p>
+                    <ul>
+                        <li>Claude - ғарыш фактілері</li>
+                        <li>Canva AI - инфографика</li>
+                        <li>Gamma AI - презентация</li>
+                    </ul>
+                    <p><strong>Нәтиже:</strong> Ғылыми презентация</p>
+                </div>
+
+                <div class="icon-box">
+                    <h3>♻️ 4-сынып: "Экологиялық жоба"</h3>
+                    <p><strong>Мерзім:</strong> 1 ай</p>
+                    <p><strong>AI құралдары:</strong></p>
+                    <ul>
+                        <li>ChatGPT - экология мәселелері</li>
+                        <li>Canva - плакаттар, буклеттер</li>
+                        <li>Lumen5 - ақпараттық бейне</li>
+                    </ul>
+                    <p><strong>Нәтиже:</strong> Науқан, бейне, плакат</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- СЛАЙД 5: YOUTUBE КАНАЛДАР -->
+        <div class="slide">
+            <h2>📺 PBL туралы пайдалы YouTube каналдар</h2>
+
+            <div class="youtube-card">
+                <h3>🎓 PBLWorks (Buck Institute for Education)</h3>
+                <p>Жобалық оқытудың әлемдік жетекшісі. PBL стандарттары, мұғалімдерге арналған нұсқаулықтар, вебинарлар және нақты сынып жобаларының бейнелері.</p>
+                <a href="https://www.youtube.com/@PBLWorks" target="_blank">🔗 youtube.com/@PBLWorks</a>
+            </div>
+
+            <div class="youtube-card">
+                <h3>👨‍🏫 Edutopia</h3>
+                <p>Білім беру инновациялары, PBL мысалдары, мұғалімдердің тәжірибелері. Практикалық кеңестер мен бейнесабақтар.</p>
+                <a href="https://www.youtube.com/@edutopia" target="_blank">🔗 youtube.com/@edutopia</a>
+            </div>
+
+            <div class="youtube-card">
+                <h3>🌟 TeachThought</h3>
+                <p>Заманауи білім беру әдістері, PBL идеялары, оқушы орталық оқыту стратегиялары.</p>
+                <a href="https://www.youtube.com/@TeachThought" target="_blank">🔗 youtube.com/@TeachThought</a>
+            </div>
+        </div>
+
+        <!-- СЛАЙД 6: КІТАПТАР -->
+        <div class="slide">
+            <h2>📚 Жобалау әдісі бойынша ұсынылатын кітаптар</h2>
+
+            <div class="book-card">
+                <h3>1. "Setting the Standard for Project Based Learning"</h3>
+                <p><strong>Авторлар:</strong> John Larmer, John Mergendoller, Suzie Boss</p>
+                <p><strong>Сипаттама:</strong> PBL стандарттары, жоспарлау және іске асыру бойынша толық нұсқаулық. PBLWorks ұйымының ресми басылымы.</p>
+            </div>
+
+            <div class="book-card">
+                <h3>2. "Project Based Learning in the Math Classroom"</h3>
+                <p><strong>Авторлар:</strong> Chris Fancher, Telannia Norfar</p>
+                <p><strong>Сипаттама:</strong> Математикада PBL қолдану, практикалық жобалар мен идеялар жинағы.</p>
+            </div>
+
+            <div class="book-card">
+                <h3>3. "The PBL Playbook"</h3>
+                <p><strong>Авторлар:</strong> Jennifer Gonzalez, Sara Vanderwerf</p>
+                <p><strong>Сипаттама:</strong> Қадамдық нұсқаулықтар, шаблондар және практикалық кеңестер. Жаңадан бастаушыларға арналған.</p>
+            </div>
+
+            <div class="book-card">
+                <h3>4. "Authentic Learning in the Digital Age"</h3>
+                <p><strong>Автор:</strong> Larissa Pahomov</p>
+                <p><strong>Сипаттама:</strong> Цифрлық технологияларды PBL-мен біріктіру, онлайн құралдарды пайдалану.</p>
+            </div>
+
+            <div class="book-card">
+                <h3>5. "AI for Educators"</h3>
+                <p><strong>Автор:</strong> Matt Miller</p>
+                <p><strong>Сипаттама:</strong> Білім беруде AI құралдарын практикада қолдану бойынша нақты кеңестер мен промпттар.</p>
+            </div>
+
+            <div class="book-card">
+                <h3>6. "The AI Classroom"</h3>
+                <p><strong>Автор:</strong> Dan Fitzpatrick</p>
+                <p><strong>Сипаттама:</strong> AI дәуірінде білім беру, мұғалімдер мен оқушыларға арналған стратегиялар.</p>
+            </div>
+        </div>
+
+        <!-- СЛАЙД 7: ТҰРАҚТЫ ДАМУ МАҚСАТТАРЫ -->
+        <div class="slide">
+            <h2>🌍 Тұрақты даму мақсаттары (SDG) және PBL</h2>
+
+            <div class="highlight">
+                <p>БҰҰ-ның 17 Тұрақты даму мақсаты (Sustainable Development Goals) жобалық оқыту үшін тамаша тақырыптық негіз болып табылады. Оқушылар әлемдік мәселелерді зерттеп, шешімдер ұсынады.</p>
+            </div>
+
+            <div class="sdg-grid">
+                <div class="sdg-card">
+                    <div class="sdg-number">4</div>
+                    <h4>Сапалы білім</h4>
+                    <p>PBL әдісі арқылы білім сапасын арттыру</p>
+                </div>
+
+                <div class="sdg-card">
+                    <div class="sdg-number">9</div>
+                    <h4>Инновациялар</h4>
+                    <p>AI құралдары - инновациялық білім беру</p>
+                </div>
+
+                <div class="sdg-card">
+                    <div class="sdg-number">10</div>
+                    <h4>Теңсіздікті азайту</h4>
+                    <p>AI арқылы барлығына қолжетімді білім</p>
+                </div>
+
+                <div class="sdg-card">
+                    <div class="sdg-number">13</div>
+                    <h4>Климат әрекеті</h4>
+                    <p>Экологиялық жобалар жасау</p>
+                </div>
+
+                <div class="sdg-card">
+                    <div class="sdg-number">17</div>
+                    <h4>Әріптестік</h4>
+                    <p>Топтық жобалар, ынтымақтастық</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px;">🎯 SDG тақырыбындағы жоба мысалдары:</h3>
+
+            <div class="two-column">
+                <div class="icon-box">
+                    <h4>🌱 "Мектебімізді жасылдандырайық"</h4>
+                    <p><strong>SDG:</strong> 13, 15 (Климат, Өмір)</p>
+                    <p><strong>AI көмегі:</strong> ChatGPT - өсімдіктер туралы, Canva - жоспар, Lumen5 - экология бейнесі</p>
+                </div>
+
+                <div class="icon-box">
+                    <h4>💧 "Су - өмірдің көзі"</h4>
+                    <p><strong>SDG:</strong> 6 (Таза су)</p>
+                    <p><strong>AI көмегі:</strong> Claude - суды үнемдеу әдістері, DALL-E - инфографика, Gamma - презентация</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- СЛАЙД 8: MIND MAP ТРЕНДТЕРІ -->
+        <div class="slide">
+            <h2>🧠 2025 жылғы AI-PBL трендтері: Mind Map</h2>
+
+            <div class="mindmap">
+                <div class="mindmap-center">БІЛІМ БЕРУДЕГІ AI-PBL ТРЕНДТЕРІ</div>
+                <div class="mindmap-branches">
+                    <div class="mindmap-node">
+                        <h3>🎯 Жеке оқыту</h3>
+                        <p>Adaptive Learning - AI әр оқушыға жеке бағдарлама құрады</p>
+                    </div>
+
+                    <div class="mindmap-node">
+                        <h3>🌐 Виртуалды әлем</h3>
+                        <p>VR/AR + AI - иммерсивті жобалар</p>
+                    </div>
+
+                    <div class="mindmap-node">
+                        <h3>🤝 AI серіктесі</h3>
+                        <p>AI Tutor - 24/7 көмекші</p>
+                    </div>
+
+                    <div class="mindmap-node">
+                        <h3>🎨 Генеративті AI</h3>
+                        <p>Сурет, бейне, музыка жасау</p>
+                    </div>
+
+                    <div class="mindmap-node">
+                        <h3>🌍 Әлемдік байланыс</h3>
+                        <p>Global PBL - халықаралық жобалар</p>
+                    </div>
+
+                    <div class="mindmap-node">
+                        <h3>🎮 Геймификация</h3>
+                        <p>AI + Ойын - оқу ойын арқылы</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ТЕСТ БӨЛІМІ -->
+        <div class="slide">
+            <h2>📝 Білімді тексеру: 5 сұрақтық тест</h2>
+            
+            <div class="test-section">
+                <div class="highlight">
+                    <h3>ℹ️ Нұсқаулық:</h3>
+                    <p>Төмендегі 5 сұраққа жауап беріңіз. Әр сұрақта бір дұрыс жауап бар. Барлық сұрақтарға жауап бергеннен кейін "Жауаптарды тексеру" батырмасын басыңыз.</p>
+                </div>
+
+                <form id="testForm">
+                    <!-- Сұрақ 1 -->
+                    <div class="question">
+                        <h4>1. Жобалау әдісі (PBL) дегеніміз не?</h4>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q1" value="a">
+                                <span>А) Мұғалім түсіндіріп, оқушылар тыңдайтын дәстүрлі сабақ</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="b">
+                                <span>Б) Оқушылар нақты өмірлік мәселелерді зерттеп, шешімдер іздейтін белсенді оқыту әдісі</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="c">
+                                <span>В) Тек компьютерде жұмыс істеу</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q1" value="d">
+                                <span>Г) Үй тапсырмасын орындау</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Сұрақ 2 -->
+                    <div class="question">
+                        <h4>2. Бастауыш сыныпта жобалау үшін қандай AI құралдарын пайдалануға болады?</h4>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q2" value="a">
+                                <span>А) Тек ChatGPT</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="b">
+                                <span>Б) ChatGPT, Claude, DALL-E, Canva AI, Gamma AI және т.б.</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="c">
+                                <span>В) Ешқандай AI құралын пайдалануға болмайды</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q2" value="d">
+                                <span>Г) Тек калькулятор</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Сұрақ 3 -->
+                    <div class="question">
+                        <h4>3. Жобалаудың неше кезеңі бар?</h4>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q3" value="a">
+                                <span>А) 3 кезең</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="b">
+                                <span>Б) 6 кезең</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="c">
+                                <span>В) 10 кезең</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q3" value="d">
+                                <span>Г) Кезең жоқ</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Сұрақ 4 -->
+                    <div class="question">
+                        <h4>4. AI құралдарын білім беруде пайдаланудың басты артықшылығы қандай?</h4>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q4" value="a">
+                                <span>А) Мұғалімді толығымен алмастырады</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="b">
+                                <span>Б) Оқушылардың шығармашылығын, белсенділігін арттырады және жеке оқыту мүмкіндігін береді</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="c">
+                                <span>В) Тек ойын ойнау үшін</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q4" value="d">
+                                <span>Г) Ешқандай артықшылығы жоқ</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Сұрақ 5 -->
+                    <div class="question">
+                        <h4>5. Тұрақты даму мақсаттары (SDG) жобалық оқытумен қалай байланысты?</h4>
+                        <div class="options">
+                            <label class="option">
+                                <input type="radio" name="q5" value="a">
+                                <span>А) Ешқандай байланысы жоқ</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="b">
+                                <span>Б) SDG тақырыптары жобалар үшін өзекті және маңызды мәселелер береді</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="c">
+                                <span>В) Тек математикада ғана қолданылады</span>
+                            </label>
+                            <label class="option">
+                                <input type="radio" name="q5" value="d">
+                                <span>Г) Тек жоғары сыныптарға арналған</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="button" class="submit-btn" onclick="checkTest()">Жауаптарды тексеру</button>
+                </form>
+
+                <div id="result" class="result"></div>
+            </div>
+        </div>
+
+        <!-- ҚОРЫТЫНДЫ СЛАЙД -->
+        <div class="slide">
+            <h2>📋 Қорытынды</h2>
+
+            <div class="highlight">
+                <h3>Негізгі тұжырымдар:</h3>
+                <p>Жасанды интеллект құралдарын бастауыш сыныпта жобалық оқытумен үйлесімді пайдалану заманауи білім берудің маңызды бағыты болып табылады. AI технологиялары оқушылардың шығармашылығын, сыни ойлау қабілетін және цифрлық сауаттылығын дамытуға ықпал етеді.</p>
+            </div>
+
+            <div class="two-column">
+                <div class="box">
+                    <h3>Табысты іске асыру үшін:</h3>
+                    <ul>
+                        <li>Мұғалімдердің кәсіби дайындығын қамтамасыз ету</li>
+                        <li>Қажетті техникалық инфраструктураны құру</li>
+                        <li>AI құралдарын этикалық тұрғыдан дұрыс пайдалану</li>
+                        <li>Оқушылардың деректер қауіпсіздігін сақтау</li>
+                    </ul>
+                </div>
+
+                <div class="box">
+                    <h3>Күтілетін нәтижелер:</h3>
+                    <ul>
+                        <li>Оқушылардың оқу белсенділігінің артуы</li>
+                        <li>Жобалық жұмыс сапасының жоғарылауы</li>
+                        <li>Практикалық дағдылардың қалыптасуы</li>
+                        <li>Заманауи технологияларды меңгеру</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="highlight" style="margin-top: 40px; text-align: center; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px;">
+                <h2 style="color: white; border: none; font-size: 2em; margin-bottom: 20px;">AI-PBL - болашақ білім берудің негізі</h2>
+                <p style="color: white; font-size: 1.3em; line-height: 1.8;">
+                    Жобалық оқыту мен жасанды интеллект құралдарының интеграциясы оқушыларға XXI ғасырдың қажетті дағдыларын меңгеруге, шығармашылықпен ойлауға және проблемаларды инновациялық тәсілдермен шешуге мүмкіндік береді.
+                </p>
+            </div>
+
+            <div style="margin-top: 50px; padding: 30px; background: #f8f9fa; border-radius: 15px; text-align: center;">
+                <h3 style="color: #667eea; margin-bottom: 20px;">Ұсыныстар:</h3>
+                <p style="font-size: 1.1em; line-height: 1.8;">
+                    Мектептерде AI-PBL әдісін кезең-кезеңмен енгізу, мұғалімдерге тұрақты қолдау көрсету, озық тәжірибелермен бөлісу және үздіксіз жетілдіру процесін қамтамасыз ету қажет. Бұл арқылы білім беру сапасын айтарлықтай арттыруға және оқушыларды болашаққа дайындауға болады.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Тест жауаптарын тексеру функциясы
+        function checkTest() {
+            const correctAnswers = {
+                q1: 'b',
+                q2: 'b',
+                q3: 'b',
+                q4: 'b',
+                q5: 'b'
+            };
+
+            let score = 0;
+            let total = Object.keys(correctAnswers).length;
+            let allAnswered = true;
+
+            // Барлық сұрақтарға жауап берілгенін тексеру
+            for (let question in correctAnswers) {
+                const selected = document.querySelector(`input[name="${question}"]:checked`);
+                if (!selected) {
+                    allAnswered = false;
+                    break;
+                }
+                if (selected.value === correctAnswers[question]) {
+                    score++;
+                }
+            }
+
+            const resultDiv = document.getElementById('result');
+            
+            if (!allAnswered) {
+                resultDiv.classList.add('show');
+                resultDiv.classList.remove('pass');
+                resultDiv.classList.add('fail');
+                resultDiv.innerHTML = `
+                    <h3>⚠️ Назар аударыңыз!</h3>
+                    <p>Барлық сұрақтарға жауап беріңіз!</p>
+                `;
+                resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            const percentage = (score / total) * 100;
+            resultDiv.classList.add('show');
+
+            if (percentage === 100) {
+                resultDiv.classList.remove('fail');
+                resultDiv.classList.add('pass');
+                resultDiv.innerHTML = `
+                    <h3>🏆 Тамаша! Керемет нәтиже!</h3>
+                    <p style="font-size: 1.6em; margin: 20px 0;">Сіз <strong>${score} / ${total}</strong> сұраққа дұрыс жауап бердіңіз!</p>
+                    <p style="margin-top: 20px;">Материалды өте жақсы меңгердіңіз! ⭐⭐⭐⭐⭐</p>
+                `;
+            } else if (percentage >= 80) {
+                resultDiv.classList.remove('fail');
+                resultDiv.classList.add('pass');
+                resultDiv.innerHTML = `
+                    <h3>🎉 Құттықтаймыз!</h3>
+                    <p style="font-size: 1.6em; margin: 20px 0;">Сіз <strong>${score} / ${total}</strong> сұраққа дұрыс жауап бердіңіз!</p>
+                    <p style="margin-top: 20px;">Материалды жақсы меңгердіңіз! ⭐⭐⭐⭐</p>
+                `;
+            } else if (percentage >= 60) {
+                resultDiv.classList.remove('fail');
+                resultDiv.classList.add('pass');
+                resultDiv.innerHTML = `
+                    <h3>👍 Жақсы!</h3>
+                    <p style="font-size: 1.6em; margin: 20px 0;">Сіз <strong>${score} / ${total}</strong> сұраққа дұрыс жауап бердіңіз!</p>
+                    <p style="margin-top: 20px;">Негізгі ұғымдарды түсіндіңіз! ⭐⭐⭐</p>
+                `;
+            } else {
+                resultDiv.classList.remove('pass');
+                resultDiv.classList.add('fail');
+                resultDiv.innerHTML = `
+                    <h3>📖 Одан да жақсы болуға болады!</h3>
+                    <p style="font-size: 1.6em; margin: 20px 0;">Сіз <strong>${score} / ${total}</strong> сұраққа дұрыс жауап бердіңіз!</p>
+                    <p style="margin-top: 20px;">Презентацияны тағы бір рет оқып шығыңыз. Сіз міндетті түрде жақсы нәтижеге жетесіз! 💪</p>
+                `;
+            }
+
+            // Нәтижеге жылжыту
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+    </script>
+</body>
+</html>
